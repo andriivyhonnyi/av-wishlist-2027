@@ -164,13 +164,16 @@
       padding: 0;
       list-style: none;
     }
+    /* Карточка растягивается на всю высоту ряда через flex, без height: 100%. */
+    .grid > li { display: flex; }
 
     .card {
       --tint: #eee;
       position: relative;
       display: flex;
+      flex: 1 1 auto;
       flex-direction: column;
-      height: 100%;
+      min-width: 0;
       overflow: hidden;
       border: 1px solid var(--line);
       border-radius: var(--radius);
@@ -192,11 +195,6 @@
       .card:hover .go { background: var(--accent); color: #fff; }
       .card:hover .go svg { transform: translate(2px, -2px); }
     }
-    /* Отклик на нажатие для тач-экранов. */
-    .card:active {
-      transform: scale(0.985);
-      transition-duration: 0.1s;
-    }
     .card:focus-visible {
       outline: 3px solid var(--accent);
       outline-offset: 3px;
@@ -207,22 +205,27 @@
       to { opacity: 1; transform: none; }
     }
 
+    /*
+      Блок с фото. Высоту задаёт только ::before с padding-top в процентах от ширины.
+      aspect-ratio и высоты в процентах здесь не используются: в WebKit (Safari и
+      Chrome на iPhone) они заставляли фото расти при каждом пересчёте вёрстки.
+    */
     .media {
+      --ratio: 75%; /* 4:3 */
       position: relative;
-      display: grid;
-      place-items: center;
-      aspect-ratio: 4 / 3;
-      /* min-height: 0 запрещает содержимому растягивать блок сверх пропорции (баг в Safari на iOS). */
-      min-height: 0;
+      flex: none;
       margin: 10px 10px 0;
       overflow: hidden;
+      isolation: isolate;
       border-radius: calc(var(--radius) - 8px);
       background:
         radial-gradient(circle at 50% 60%, color-mix(in oklab, var(--tint) 40%, white), transparent 70%),
         var(--tint);
     }
-    @media (prefers-color-scheme: dark) {
-      .media { filter: brightness(0.92); }
+    .media::before {
+      content: "";
+      display: block;
+      padding-top: var(--ratio);
     }
     /* Картинка позиционирована абсолютно и не влияет на высоту блока. */
     .media img {
@@ -244,6 +247,10 @@
     .media.noimg img { display: none; }
     .media.noimg::after {
       content: attr(data-store);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
       font-family: var(--display);
       font-size: 20px;
       color: var(--muted);
@@ -276,7 +283,7 @@
 
     .body {
       display: flex;
-      flex: 1;
+      flex: 1 1 auto;
       flex-direction: column;
       padding: 20px 22px 22px;
     }
@@ -387,7 +394,7 @@
       .stat { padding: 14px 16px; }
       .stat b { font-size: 21px; }
       .media {
-        aspect-ratio: 16 / 11;
+        --ratio: 68.75%; /* 16:11 */
         margin: 8px 8px 0;
       }
       .desc { margin-top: 12px; }
