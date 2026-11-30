@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wishlist 2027</title>
+  <meta name="description" content="Список желаний на 2027 год" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f5f0e8;
+      --card: #fffdf9;
+      --ink: #1f1c18;
+      --muted: #6f675d;
+      --line: rgba(31, 28, 24, 0.1);
+      --accent: #e4572e;
+      --shadow: 0 1px 2px rgba(31, 28, 24, 0.04), 0 12px 32px -12px rgba(31, 28, 24, 0.18);
+      --shadow-hover: 0 2px 4px rgba(31, 28, 24, 0.05), 0 24px 48px -16px rgba(31, 28, 24, 0.28);
+      --radius: 24px;
+      --display: "Unbounded", ui-rounded, system-ui, sans-serif;
+      --body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #141210;
+        --card: #1d1a17;
+        --ink: #f3ede4;
+        --muted: #a59c90;
+        --line: rgba(255, 255, 255, 0.08);
+        --accent: #ff7a50;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+        --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 48px -16px rgba(0, 0, 0, 0.8);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(60rem 40rem at 110% -10%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%),
+        radial-gradient(50rem 30rem at -20% 20%, color-mix(in oklab, #7c9cff 12%, transparent), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 32px) 48px;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 24px 40px;
+      margin-bottom: clamp(32px, 5vw, 56px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 20%, transparent);
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(44px, 9vw, 96px);
+      line-height: 0.95;
+      letter-spacing: -0.035em;
+    }
+    h1 span {
+      color: transparent;
+      -webkit-text-stroke: 2px var(--accent);
+    }
+
+    .lead {
+      max-width: 34ch;
+      margin: 18px 0 0;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+    }
+    .stat {
+      min-width: 132px;
+      padding: 16px 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: color-mix(in oklab, var(--card) 70%, transparent);
+      backdrop-filter: blur(8px);
+    }
+    .stat b {
+      display: block;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ---------- Grid ---------- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .card {
+      --tint: #eee;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+      animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i) * 80ms);
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .card:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .media {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+      margin: 10px 10px 0;
+      overflow: hidden;
+      border-radius: calc(var(--radius) - 8px);
+      background:
+        radial-gradient(circle at 50% 60%, color-mix(in oklab, var(--tint) 40%, white), transparent 70%),
+        var(--tint);
+    }
+    @media (prefers-color-scheme: dark) {
+      .media { filter: brightness(0.92); }
+    }
+    .media img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      mix-blend-mode: multiply; /* убирает белый фон у JPEG-фото */
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .media.cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: normal;
+    }
+    .card:hover .media img { transform: scale(1.04); }
+
+    .media.noimg img { display: none; }
+    .media.noimg::after {
+      content: attr(data-store);
+      font-family: var(--display);
+      font-size: 20px;
+      color: var(--muted);
+    }
+
+    .num {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(31, 28, 24, 0.5);
+    }
+
+    .sale {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .body {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      padding: 20px 22px 22px;
+    }
+
+    .store {
+      margin: 0 0 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .meta li {
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .desc {
+      margin: 14px 0 0;
+      color: var(--muted);
+    }
+
+    .foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+
+    .price {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+    .price b {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .price s {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .go {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 600;
+      transition: background 0.25s;
+    }
+    .go svg { transition: transform 0.25s; }
+    .card:hover .go { background: var(--accent); color: #fff; }
+    .card:hover .go svg { transform: translate(2px, -2px); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .stat { flex: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Список желаний</p>
+        <h1>Wishlist <span>2027</span></h1>
+        <p class="lead">Вещи, которые порадуют меня в новом году. Нажмите на карточку, чтобы открыть страницу магазина.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="count">0</b><span id="count-label">желаний</span></div>
+        <div class="stat"><b id="total">0 €</b><span>в сумме</span></div>
+      </div>
+    </header>
+
+    <ul class="grid" id="list"></ul>
+
+    <footer>Цены указаны в евро на 1 декабря 2026 года и могут измениться.</footer>
+  </main>
+
+  <script>
+    // Чтобы добавить желание, добавьте объект в этот массив.
+    const items = [
+      {
+        title: "Nanoleaf Shapes Hexagons Starter Kit",
+        meta: ["9 панелей", "White"],
+        desc: "Модульные RGBW-панели на стену. Сенсорное управление, синхронизация с музыкой и экраном. В комплекте контроллер, блок питания и крепления.",
+        price: 125.99,
+        oldPrice: 179.99,
+        url: "https://nanoleaf.me/en-eu/products/nanoleaf-shapes-starter-kits?variant=46040753537258",
+        image: "https://cdn.shopify.com/s/files/1/0712/9114/2378/files/Shapes_Hex_9x_Warm.png?v=1786646431&width=900",
+        tint: "#ffe2cc",
+      },
+      {
+        title: "Sony DualSense Charging Station",
+        meta: ["PS5", "2 геймпада"],
+        desc: "Подставка, которая заряжает два контроллера DualSense одновременно. Белая, в цвет консоли PS5.",
+        price: 29.9,
+        url: "https://arvutitark.ee/en/home-and-beauty/games-consoles/konsoolide-lisad/playstation-tarvikud/sony-dualsense-juhtpuldi-laadimisalus-ps5-1217856",
+        image: "https://media.arvutitark.ee/Thefd2ZyEmNkIvepsaJ68P0Dxxg=/trim/fit-in/800x800/https%3A%2F%2Fcms.arvutitark.ee%2Fstorage%2Fmedia-hub-olev%2F2023%2F01%2F300665%2FAPI,FullIceCa.jpg",
+        tint: "#d9e4ff",
+      },
+      {
+        title: "TRMNL X",
+        meta: ["ePaper", "White"],
+        desc: "Большой настраиваемый ePaper-экран с 16 оттенками серого. Модель X рассчитана на кухню или гостиную: текст хорошо видно издалека.",
+        price: 213.95,
+        url: "https://shop.trmnl.com/collections/devices/products/trmnl-x?variant=51682231943473",
+        image: "https://cdn.shopify.com/s/files/1/0874/1493/1761/files/x-white-stand_9ada3597-64f3-48dc-947a-2d727109c595.jpg?v=1774487700&width=900",
+        fit: "cover", // фото с фоном: растянуть на всю карточку
+        tint: "#e3e8df",
+      },
+      {
+        title: "LEGO Icons Balrog Book Nook",
+        meta: ["10367", "1201 деталь"],
+        desc: "Вставка для книжной полки по «Властелину колец»: Гэндальф против Балрога на мосту Казад-Дума. Фигурки снимаются, у Балрога подвижные крылья.",
+        price: 110.49,
+        oldPrice: 129.99,
+        url: "https://www.klotsipood.ee/ru/lego-produkty/icons/balrog-book-nook/10367",
+        image: "https://www.klotsipood.ee/storage/images/_thumbs/product_og/KmdXhKhGcNpnCOJiSZPKW07HE.png",
+        tint: "#ffd9c7",
+      },
+    ];
+
+    const eur = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "EUR" });
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const plural = (n, one, few, many) => {
+      const m10 = n % 10, m100 = n % 100;
+      if (m10 === 1 && m100 !== 11) return one;
+      if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+      return many;
+    };
+    const arrow = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M4 10L10 4M10 4H5M10 4V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    document.getElementById("list").innerHTML = items.map((it, i) => {
+      const store = new URL(it.url).hostname.replace(/^www\./, "");
+      const sale = it.oldPrice ? Math.round((1 - it.price / it.oldPrice) * 100) : 0;
+      return `
+        <li>
+          <a class="card" href="${esc(it.url)}" target="_blank" rel="noopener noreferrer" style="--tint:${esc(it.tint || "#eee")};--i:${i}">
+            <div class="media${it.fit === "cover" ? " cover" : ""}" data-store="${esc(store)}">
+              <span class="num">${String(i + 1).padStart(2, "0")}</span>
+              ${sale > 0 ? `<span class="sale">−${sale}%</span>` : ""}
+              <img src="${esc(it.image)}" alt="${esc(it.title)}" loading="lazy" referrerpolicy="no-referrer"
+                   onerror="this.parentElement.classList.add('noimg')" />
+            </div>
+            <div class="body">
+              <p class="store">${esc(store)}</p>
+              <h2 class="title">${esc(it.title)}</h2>
+              ${it.meta?.length ? `<ul class="meta">${it.meta.map((m) => `<li>${esc(m)}</li>`).join("")}</ul>` : ""}
+              <p class="desc">${esc(it.desc)}</p>
+              <div class="foot">
+                <div class="price">
+                  <b>${eur.format(it.price)}</b>
+                  ${it.oldPrice ? `<s>${eur.format(it.oldPrice)}</s>` : ""}
+                </div>
+                <span class="go">В магазин ${arrow}</span>
+              </div>
+            </div>
+          </a>
+        </li>`;
+    }).join("");
+
+    const total = items.reduce((sum, it) => sum + it.price, 0);
+    document.getElementById("count").textContent = items.length;
+    document.getElementById("count-label").textContent = plural(items.length, "желание", "желания", "желаний");
+    document.getElementById("total").textContent = eur.format(total);
+  </script>
+</body>
+</html>
