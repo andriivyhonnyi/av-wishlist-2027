@@ -2,7 +2,9 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f0e8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
   <title>Wishlist 2027</title>
   <meta name="description" content="Список желаний на 2027 год" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
@@ -39,26 +41,44 @@
 
     * { box-sizing: border-box; }
 
-    html { -webkit-text-size-adjust: 100%; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
 
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100dvh;
       font-family: var(--body);
       font-size: 16px;
       line-height: 1.55;
       color: var(--ink);
+      background: var(--bg);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Фон в отдельном слое: background-attachment: fixed не работает в iOS Safari. */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
       background:
         radial-gradient(60rem 40rem at 110% -10%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 60%),
-        radial-gradient(50rem 30rem at -20% 20%, color-mix(in oklab, #7c9cff 12%, transparent), transparent 60%),
-        var(--bg);
-      background-attachment: fixed;
+        radial-gradient(50rem 30rem at -20% 20%, color-mix(in oklab, #7c9cff 12%, transparent), transparent 60%);
     }
 
     .wrap {
+      --pad-x: clamp(16px, 4vw, 32px);
       max-width: 1080px;
       margin: 0 auto;
-      padding: clamp(32px, 6vw, 72px) clamp(18px, 4vw, 32px) 48px;
+      padding:
+        max(clamp(28px, 6vw, 72px), env(safe-area-inset-top))
+        max(var(--pad-x), env(safe-area-inset-right))
+        max(40px, env(safe-area-inset-bottom))
+        max(var(--pad-x), env(safe-area-inset-left));
     }
 
     /* ---------- Hero ---------- */
@@ -159,12 +179,23 @@
       color: inherit;
       text-decoration: none;
       transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
-      animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
       animation-delay: calc(var(--i) * 80ms);
     }
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-hover);
+    /* Эффекты наведения только для мыши: на тач-экранах они «залипают» после тапа. */
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-hover);
+      }
+      .card:hover .media img { transform: scale(1.04); }
+      .card:hover .go { background: var(--accent); color: #fff; }
+      .card:hover .go svg { transform: translate(2px, -2px); }
+    }
+    /* Отклик на нажатие для тач-экранов. */
+    .card:active {
+      transform: scale(0.985);
+      transition-duration: 0.1s;
     }
     .card:focus-visible {
       outline: 3px solid var(--accent);
@@ -204,8 +235,6 @@
       object-fit: cover;
       mix-blend-mode: normal;
     }
-    .card:hover .media img { transform: scale(1.04); }
-
     .media.noimg img { display: none; }
     .media.noimg::after {
       content: attr(data-store);
@@ -321,8 +350,6 @@
       transition: background 0.25s;
     }
     .go svg { transition: transform 0.25s; }
-    .card:hover .go { background: var(--accent); color: #fff; }
-    .card:hover .go svg { transform: translate(2px, -2px); }
 
     footer {
       margin-top: 48px;
@@ -332,10 +359,79 @@
       color: var(--muted);
     }
 
-    @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; }
-      .grid { grid-template-columns: 1fr; }
+    /* ---------- Планшеты ---------- */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+      }
+      .lead { max-width: 46ch; }
+      .stats { max-width: 420px; }
       .stat { flex: 1; }
+      .body { padding: 18px 18px 20px; }
+      .title { font-size: 19px; }
+      .price b { font-size: 24px; }
+    }
+
+    /* ---------- Телефоны ---------- */
+    @media (max-width: 640px) {
+      :root { --radius: 20px; }
+      .grid { grid-template-columns: 1fr; }
+      .eyebrow { margin-bottom: 10px; }
+      h1 { font-size: clamp(40px, 13vw, 64px); }
+      .lead {
+        margin-top: 14px;
+        font-size: 16px;
+      }
+      .stats { max-width: none; }
+      .stat { padding: 14px 16px; }
+      .stat b { font-size: 21px; }
+      .media {
+        aspect-ratio: 16 / 11;
+        margin: 8px 8px 0;
+      }
+      .desc { margin-top: 12px; }
+      .foot { padding-top: 18px; }
+      .go { padding: 12px 16px; }
+      footer { margin-top: 36px; }
+    }
+
+    /* ---------- Узкие телефоны (iPhone SE и меньше) ---------- */
+    @media (max-width: 380px) {
+      .foot {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .go { justify-content: center; }
+    }
+
+    /* ---------- Печать и PDF ---------- */
+    /* Нулевые поля страницы убирают колонтитулы браузера: URL, дату и номера страниц. */
+    @page {
+      size: auto;
+      margin: 0;
+    }
+    @media print {
+      :root {
+        --bg: #fff;
+        --card: #fff;
+        --ink: #1f1c18;
+        --muted: #5b544b;
+        --line: rgba(31, 28, 24, 0.15);
+        --accent: #e4572e;
+      }
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      body::before { display: none; }
+      .wrap { padding: 12mm; }
+      .stat { backdrop-filter: none; }
+      .card {
+        box-shadow: none;
+        animation: none;
+        break-inside: avoid;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
